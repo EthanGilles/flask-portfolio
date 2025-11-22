@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+
+{% block title %}About - Flask Portfolio{% endblock %}
+
+{% block content %}
+
+<div class="row">
+  <div class="col-lg-8 mx-auto">
+    <!-- Page Header-->
+    <div class="text-center mb-5">
+      <h1 class="display-4 mb-3">About Me</h1>
+      <p class="lead">Get to know the person behind the code</p>
+    </div>
+
+    <div class="card mb-4">
+      <div class="card-header bg-info text-white">
+        <h4 class="mb-0"><i class="bi bi-person-heart"></i> My Story</h4>
+      </div>
+      <div class="card-body">
+        <p>
+          Welcome to my portfolio! I'm Ethan, a Network Engineering Master's student at UC Boulder
+          with a passion for innovative technology solutions. Currently working as an Associate
+          Solutions Designer at Visa, I'm developing Agentic AI solutions to help integrate various
+          Value Added Services into Visa Net.
+        </p>
+        <p>
+          My journey in technology began with my Computer Science degree from the University of
+          Southern Maine, which I completed in 2025. During my studies, I gained hands-on experiences
+          through different internships. After graduating I started an internship at Seagate, where I 
+          transitioned build CI containers from Apache Mesos to Kubernetes and implemented monitoring with Prometheus.
+        </p>
+        <p>
+          When I'm not working or studying for my masters, you can find me exploring new technologies, 
+          working on personal projects, hiking, biking, disk golfing, skiing and I'm a bit of a theater nerd too.
+        </p>
+      </div>
+    </div>
+
+    <!-- What I do -->
+    <div class="card mb-4">
+      <div class="card-header bg-success text-white">
+        <h4 class="mb-0"><i class="bi bi-gear"></i> What I Do</h4>
+      </div>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <h5><i class="bi bi-robot text-primary"></i> Agentic AI Development</h5>
+            <p>Building intelligent AI solutions at Visa to integrate Value Added Services into Visa Net. Creating automated workflows and decision-making systems.</p>
+          </div>
+          <div class="col-md-6 mb-3">
+            <h5><i class="bi bi-diagram-3 text-success"></i> Network Engineering</h5>
+            <p>Current pursuing my Master's in Network Engineering at UC Boulder, focusing on modern network architectures and infrastructure design.</p>
+          </div>
+          <div class="col-md-6 mb-3">
+            <h5><i class="bi bi-boxes text-warning"></i> DevOps & Infrastructure</h5>
+            <p>Experience with Kubernetes, Docker, Jenkins, and cloud platforms from my work at Seagate and current work at Visa.</p>
+          </div>
+          <div class="col-md-6 mb-3">
+            <h5><i class="bi bi-code-square text-info"></i> Software Development</h5>
+            <p>Full-stack development using Python, Flask, FastAPI, and other modern web technologies, with a focus on creating useful solutions.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interests -->
+    <div class="card mb-4">
+      <div class="card-header bg-warning text-dark">
+        <h4 class="mb-0"><i class="bi bi-person-heart"></i> Interests & Hobbies</h4>
+      </div>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-4 text-center mb-3">
+            <i class="bi bi-mortarboard display-4 text-primary"></i>
+            <h5>Continuous learning</h5>
+            <p>Currently pursuing my master's while staying up-to-date with ai, networking and cloud technologies.</p>
+          </div>
+          <div class="col-md-4 text-center mb-3">
+            <i class="bi bi-cpu display-4 text-success"></i>
+            <h5>AI & Automation</h5>
+            <p>Fascinated by intelligent systems and how AIcan automate complex business processes and workflows.</p>
+          </div>
+          <div class="col-md-4 text-center mb-3">
+            <i class="bi bi-diagram-2 display-4 text-warning"></i>
+            <h5>Infrastructure</h5>
+            <p>Passionate about modern DevOps practices, container orchestration, and scalable network architecture.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Call to Action-->
+    <div class="text-center mt-5 mb-5">
+      <h3 class="mb-3">Let's Build Something Together!</h3>
+      <p class="lead mb-4">I'm always excited to work on new projects and collaborate with new developers.</p>
+      <a href="{{ url_for('contact') }}" class="btn btn-primary btn-lg">
+        <i class="bi bi-envelope"></i> Get in Touch
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}

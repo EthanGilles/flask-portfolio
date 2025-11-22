@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Flask{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-lg-8 mx-auto">
+
+    <div class="jumbotron bg-light p-5 rounded-3 mb-5">
+      <h1 class="display-4 text-center">
+        <i class="bi bi-code-slash text-primary"></i> Welcome to my Portfolio Site
+      </h1>
+      <p class="lead text-center">
+        I'm Ethan, a Network Engineering Master's student with a passion for Software Development
+      </p>
+      <hr class="my-4">
+      <p class="text-center">
+        This site was built by me, using Flask and Bootstrap
+      </p>
+      <div class="text-center">
+        <a class="btn btn-primary btn-lg" href="{{ url_for('resume') }}" role="button">
+          <i class="bi bi-file-person"></i> View My Resume
+        </a>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-4 mb-4">
+        <div class="card h-100">
+          <div class="card-body text-center">
+            <i class="bi bi-person-lines-fill display-4 text-primary mb-3"></i>
+            <h5 class="card-title">Resume</h5>
+            <p class="card-text">
+              All my past experience, and that kind of fun stuff.
+            </p>
+            <a href="{{ url_for('resume') }}" class="btn btn-outline-primary">
+              View Resume <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 mb-4">
+        <div class="card h-100">
+          <div class="card-body text-center">
+            <i class="bi bi-info-circle-fill display-4 text-success mb-3"></i>
+            <h5 class="card-title">About Me</h5>
+            <p class="card-text">
+              Learn more about my background, interests, and what I nerd out on.
+            </p>
+            <a href="{{ url_for('about') }}" class="btn btn-outline-success">
+              Learn More <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 mb-4">
+        <div class="card h-100">
+          <div class="card-body text-center">
+            <i class="bi bi-envelope-fill display-4 text-warning mb-3"></i>
+            <h5 class="card-title">Get In Touch</h5>
+            <p class="card-text">
+              Think this kind of stuff is cool? Feel free to reach out and connect with me.
+            </p>
+            <a href="{{ url_for('contact') }}" class="btn btn-outline-warning">
+              Contact Me <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endblock %}
+

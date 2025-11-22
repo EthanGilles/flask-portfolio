@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}Resume - Flask{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-lg-10 mx-auto">
+    
+    <!-- Header Section -->
+    <div class="text-center mb-5">
+      <h1 class="display-4 mb-3">{{ resume.name }}</h1>
+      <h3 class="text-primary mb-4">{{ resume.title }}</h3>
+      <div class="row justify-content-center">
+        <div class="col-auto">
+          <span class="badge bg-light text-dark fs-6">
+            <i class="bi bi-envelope"></i> {{ resume.email }}
+          </span>
+        </div>
+        <div class="col-auto">
+          <span class="badge bg-light text-dark fs-6">
+            <i class="bi bi-telephone"></i> {{ resume.phone }}
+          </span>
+        </div>
+        <div class="col-auto">
+          <span class="badge bg-light text-dark fs-6">
+            <i class="bi bi-geo-alt"></i> {{ resume.location }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Summary Section -->
+    <div class="card mb-4">
+      <div class="card-header bg-primary text-white">
+        <h4 class="mb-0"><i class="bi bi-person-circle"></i> Professional Summary</h4>
+      </div>
+      <div class="card-body text-center">
+        <p class="lead">{{ resume.summary }}</p>
+      </div>
+    </div>
+
+    <!-- Experience Section -->
+    <div class="card mb-4">
+      <div class="card-header bg-success text-white">
+        <h4 class="mb-0"><i class="bi bi-briefcase"></i> Professional Experience</h4>
+      </div>
+      <div class="card-body">
+        {% for job in resume.experience %}
+        <div class="mb-4{% if not loop.last %} border-bottom pb-3{% endif %}">
+          <div class="row">
+            <div class="col-md-8">
+              <h5 class="mb-1">{{ job.position }}</h5>
+              <h6 class="text-primary">{{ job.company }}</h6>
+            </div>
+            <div class="col-md-4 text-md-end">
+              <span class="badge bg-secondary">{{ job.duration }}</span>
+            </div>
+          </div>
+          <p class="mt-2">{{ job.description }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Education Section -->
+    <div class="card mb-4">
+      <div class="card-header bg-info text-white">
+        <h4 class="mb-0"><i class="bi bi-mortarboard"></i> Education</h4>
+      </div>
+      <div class="card-body">
+        {% for edu in resume.education %}
+        <div class="mb-4{% if not loop.last %} border-bottom pb-3{% endif %}">
+          <div class="row">
+            <div class="col-md-8">
+              <h5 class="mb-1">{{ edu.degree }}</h5>
+              <h6 class="text-primary">{{ edu.school }}</h6>
+            </div>
+            <div class="col-md-4 text-md-end">
+              <span class="badge bg-secondary">{{ edu.year }}</span>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+
+    <!-- Skills Section -->
+    <div class="card mb-4">
+      <div class="card-header bg-warning text-dark">
+        <h4 class="mb-0"><i class="bi bi-tools"></i> Skills</h4>
+      </div>
+      <div class="card-body">
+        <div class="row">
+          {% for skill in resume.skills %}
+          <div class="col-md-3 col-sm-4 col-6 mb-2">
+            <span class="badge bg-light text-dark fs-6">
+              <i class="bi bi-check-circle-fill text-success"></i> {{ skill }}
+            </span>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <!-- Download Section -->
+    <div class="text-center mt-5 mb-5">
+      <button class="btn btn-outline-primary btn-lg" onclick="window.print()">
+        <i class="bi bi-download"></i> Print Resume
+      </button>
+    </div>
+  </div>
+</div>
+{% endblock %}
